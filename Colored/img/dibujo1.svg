@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="100%" height="100%" fill="white" />
+  <!-- Simple house outline -->
+  <polygon points="150,350 400,150 650,350" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="220" y="350" width="360" height="180" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="480" y="420" width="80" height="110" fill="none" stroke="#000" stroke-width="8"/>
+  <rect x="320" y="420" width="90" height="90" fill="none" stroke="#000" stroke-width="6"/>
+</svg>

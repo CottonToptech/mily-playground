@@ -1,0 +1,71 @@
+:root{
+  --bg: #f7fbff;
+  --card: #ffffff;
+  --accent: #ffcc00;
+  --cup: #7b9cff;
+  --text: #153243;
+}
+
+* { box-sizing: border-box; }
+html,body{ height:100%; margin:0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:var(--text); }
+.container{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px; }
+h1{ margin:0; font-size:clamp(1.5rem,3.5vw,2.2rem); }
+.controls{ display:flex; gap:12px; align-items:center; }
+#btn-play{ padding:12px 18px; font-size:1rem; border-radius:12px; border:none; background:linear-gradient(180deg,#ffd83d,#ffb703); cursor:pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+#back-btn{ padding:10px 14px; margin-left:10px; border-radius:10px; border:none; background:#e9eef8; cursor:pointer; }
+#message{ font-weight:600; }
+
+#game-area{
+  width:min(560px,92vw);
+  height:220px;
+  position:relative;
+  margin-top:6px;
+  display:flex; align-items:center; justify-content:center;
+}
+
+/* cups */
+.cup{
+  position:absolute;
+  width:100px;
+  height:100px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem;
+  border-radius:12px;
+  background:var(--cup);
+  color:#fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  transform-origin: center;
+  transition: transform 0.6s cubic-bezier(.2,.8,.2,1), left 0.6s cubic-bezier(.2,.8,.2,1);
+  cursor:pointer;
+  user-select:none;
+}
+
+/* lift to reveal */
+.cup.lift{ transform: translateY(-56px) scale(1.02); z-index:3; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+/* positions - we will set translateX via inline style in JS, but provide helpful classes for fallback */
+.cup.pos-0{ left: calc(50% - 180px); }
+.cup.pos-1{ left: calc(50% - 50px); }
+.cup.pos-2{ left: calc(50% + 80px); }
+
+/* ball */
+#ball{
+  position:absolute;
+  width:48px; height:48px; display:flex; align-items:center; justify-content:center; font-size:1.6rem;
+  background:var(--card); border-radius:50%; box-shadow: 0 6px 20px rgba(0,0,0,0.12); transform-origin:center; transition: transform 0.6s cubic-bezier(.2,.8,.2,1), opacity 200ms; z-index:1;
+}
+
+/* when hidden keep opacity low */
+#ball.hidden{ opacity:0; }
+
+/* interaction styles */
+.cup:focus{ outline: 3px solid rgba(255,200,0,0.35); }
+.cup:active{ transform: translateY(0) scale(0.98); }
+
+.tip small{ opacity:0.85; }
+
+/* smaller screens */
+@media (max-width:420px){
+  .cup{ width:86px; height:86px; font-size:2.1rem; }
+  #game-area{ height:200px; }
+}

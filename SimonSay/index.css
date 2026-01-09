@@ -1,0 +1,122 @@
+:root{
+  --green: #00ff00;
+  --red: #ff0000;
+  --yellow: #ffff00;
+  --blue: #0000ff;
+  --bg: #0f1724;
+  --panel-bg: #0b1220;
+  --accent: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html,body { height: 100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background: linear-gradient(180deg,#071225 0%, #07162a 100%); color: var(--accent); -webkit-font-smoothing:antialiased; }
+
+.container {
+  min-height: 100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap: 20px;
+  padding: 20px;
+}
+
+h1 { margin:0; font-size: clamp(1.5rem, 3.6vw, 2.4rem); letter-spacing:0.5px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+
+.hud { width: min(520px, 95%); display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom: 6px; }
+#level-indicator { font-weight:700; background: rgba(255,255,255,0.04); padding:8px 12px; border-radius:10px; }
+#status { padding:8px 12px; border-radius:10px; background: rgba(255,255,255,0.02); font-weight:600; }
+
+#simon-board {
+  width: min(90vw, 480px);
+  height: min(90vw, 480px);
+  max-width: 480px;
+  max-height: 480px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  background: transparent;
+  touch-action: manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+  -ms-user-select:none;
+}
+
+/* Pads: dark by default, brighten when active */
+.pad {
+  border: none;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 160ms ease, box-shadow 160ms ease;
+  filter: brightness(0.58); /* slightly dark by default */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Specific color backgrounds */
+#green { background: var(--green); border-radius: 50% 0 0 0; }
+#red   { background: var(--red);   border-radius: 0 50% 0 0; }
+#yellow{ background: var(--yellow);border-radius: 0 0 0 50%; } /* will place bottom-left */
+#blue  { background: var(--blue);  border-radius: 0 0 50% 0; } /* bottom-right */
+
+/* Bright "lit" state */
+.pad.active {
+  filter: brightness(1.9);
+  box-shadow: 0 8px 40px rgba(255,255,255,0.6), inset 0 0 30px rgba(255,255,255,0.15);
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+/* Press feedback for tactile feel */
+.pad:active {
+  transform: scale(0.95);
+}
+
+/* Controls */
+.controls { margin-top: 12px; display:flex; gap:12px; align-items:center; }
+.start {
+  padding: 12px 20px;
+  font-size: 1.05rem;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.08));
+  color: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor:pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+.back {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.04);
+  color: var(--accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.back:active { transform: scale(0.98); }
+/* Error flash (screen) */
+body.error {
+  animation: flashRed 300ms ease;
+}
+@keyframes flashRed {
+  0% { background: linear-gradient(180deg,#071225 0%, #07162a 100%); }
+  50% { background: linear-gradient(180deg,#3b0000 0%, #280000 100%); }
+  100% { background: linear-gradient(180deg,#071225 0%, #07162a 100%); }
+}
+
+/* Footer tip */
+.tip small { opacity: 0.85; color: rgba(255,255,255,0.8); }
+
+/* Make pads larger on very small screens for kids */
+@media (max-width:420px){
+  #simon-board { gap: 8px; padding: 8px; }
+  .start { width:100%; }
+}

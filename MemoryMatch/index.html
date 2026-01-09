@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Memoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Juego de Memoria</h1>
+    <div id="game-board"></div>
+    <div id="controls">
+        <button id="restart-btn">Reiniciar</button>
+        <button id="back-btn" class="back" onclick="location.href='../index.html'">Volver al menú</button>
+    </div>
+    <div id="victory-message" class="hidden">
+        <h2>¡Ganaste!</h2>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

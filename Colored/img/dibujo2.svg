@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="100%" height="100%" fill="white" />
+  <!-- Cute fish outline -->
+  <ellipse cx="400" cy="300" rx="220" ry="120" fill="none" stroke="#000" stroke-width="8"/>
+  <polygon points="580,300 700,240 700,360" fill="none" stroke="#000" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="330" cy="270" r="18" fill="none" stroke="#000" stroke-width="8"/>
+  <path d="M300 340 q60 30 120 0" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+</svg>

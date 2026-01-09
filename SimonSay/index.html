@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simón Dice</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Simón Dice</h1>
+
+    <div class="hud">
+      <div id="level-indicator" aria-live="polite">Nivel: 0</div>
+      <div id="status" role="status" aria-live="polite">Presiona "Comenzar Juego"</div>
+    </div>
+
+    <section id="simon-board" aria-label="Tablero de Simón" role="application">
+      <button id="green" class="pad" data-color="green" aria-label="Verde"></button>
+      <button id="red" class="pad" data-color="red" aria-label="Rojo"></button>
+      <button id="yellow" class="pad" data-color="yellow" aria-label="Amarillo"></button>
+      <button id="blue" class="pad" data-color="blue" aria-label="Azul"></button>
+    </section>
+
+    <div class="controls">
+      <button id="start-btn" class="start">Comenzar Juego</button>
+      <button id="back-btn" class="back" onclick="location.href='../index.html'">Volver al menú</button>
+    </div>
+
+    <footer class="tip">
+      <small>Consejo: toca los pads grandes - funciona en móvil y escritorio.</small>
+    </footer>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

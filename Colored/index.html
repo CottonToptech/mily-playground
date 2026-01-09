@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Libro de Colorear</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Libro de Colorear</h1>
+    <div class="note" id="notice">Consejo: abre esta página desde un servidor local (Live Server) cuando uses imágenes locales para evitar problemas de CORS.</div>
+  </header>
+
+  <main class="layout">
+    <aside class="gallery">
+      <h2>Galería</h2>
+      <div class="thumbs" id="thumbs">
+        <!-- thumbnails injected by JS -->
+      </div>
+    </aside>
+
+    <section class="canvas-area">
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="800" height="600"></canvas>
+      </div>
+      <div class="controls-bottom">
+        <div class="palette" id="palette" aria-label="Paleta de colores">
+          <!-- color buttons injected by JS -->
+        </div>
+        <div class="tools">
+          <button id="eraser" title="Goma de borrar (pinta de blanco)">Goma</button>
+          <button id="clear" title="Limpiar dibujo">Limpiar</button>
+          <button id="download" title="Descargar imagen">Descargar</button>
+          <button id="back" class="back" onclick="location.href='../index.html'">Volver al menú</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

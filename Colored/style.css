@@ -1,0 +1,38 @@
+:root{
+  --bg: #faf9f6;
+  --panel: #ffffff;
+  --accent: #ffb703;
+  --text: #143651;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial;background:var(--bg);color:var(--text)}
+.top{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px}
+.top h1{margin:0;font-size:clamp(1.4rem,3.2vw,2rem)}
+.note{font-size:0.9rem;color:#546e7a}
+.layout{display:flex;gap:16px;padding:18px;align-items:flex-start;justify-content:center}
+.gallery{width:190px;background:var(--panel);padding:10px;border-radius:12px;box-shadow:0 8px 24px rgba(15,25,35,0.06);height:min(70vh,680px);overflow:auto}
+.gallery h2{margin:6px 0;font-size:1.05rem}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumb{width:100%;height:110px;border-radius:8px;overflow:hidden;border:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.thumb.selected{border-color:var(--accent)}
+
+.canvas-area{flex:1;display:flex;flex-direction:column;gap:12px;align-items:center}
+.canvas-wrap{background:linear-gradient(180deg,#fff,#fafafa);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(10,20,30,0.06)}
+canvas{display:block;border:2px solid rgba(0,0,0,0.06);border-radius:6px;cursor:crosshair;background:transparent;}
+
+.controls-bottom{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:100%;max-width:900px}
+.palette{display:flex;gap:12px;padding:6px;flex-wrap:wrap}
+.color-btn{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08)}
+.color-btn.selected{transform:scale(1.1);border-color:#000}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button{padding:8px 12px;border-radius:8px;border:none;background:#e9eef8;cursor:pointer}
+.back{margin-left:auto;background:#dfeaf8}
+
+@media(max-width:900px){
+  .layout{flex-direction:column;align-items:center}
+  .gallery{width:92%;height:auto;max-height:160px;display:flex}
+  .thumbs{flex-direction:row;gap:10px;overflow:auto}
+  .thumb{min-width:120px;height:90px}
+  .canvas-wrap{width:92%}
+}

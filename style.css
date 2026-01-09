@@ -1,0 +1,13 @@
+:root{ --bg:#f6fbff; --card:#ffffff; --accent:#ffb703; --text:#0b2545 }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial;background:var(--bg);color:var(--text)}
+.menu{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0}
+.subtitle{opacity:0.85}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;width:min(840px,92vw);margin-top:8px}
+.game-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border-radius:14px;background:linear-gradient(180deg,var(--card),#f7f7f9);text-decoration:none;color:var(--text);font-weight:700;box-shadow:0 8px 26px rgba(11,37,69,0.08);font-size:1.05rem;transition:transform 160ms ease}
+.game-card span{display:block;margin-top:6px}
+.game-card:hover{transform:translateY(-6px)}
+.game-card:active{transform:translateY(-2px) scale(.98)}
+.note{margin-top:10px;opacity:0.8}
+@media(max-width:420px){.game-card{padding:16px;font-size:0.95rem}}

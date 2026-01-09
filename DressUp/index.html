@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dress Up - Viste a la Muñeca</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <header>
+      <h1>Viste a la Muñeca</h1>
+      <div class="controls">
+        <button id="reset">Reset</button>
+        <button id="photo">Foto</button>
+        <button class="back" onclick="location.href='../index.html'">Volver al menú</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <aside class="wardrobe">
+        <nav class="tabs" role="tablist" aria-label="Categorías">
+          <button role="tab" aria-selected="true" data-cat="hair">Pelo</button>
+          <button role="tab" data-cat="clothes">Vestidos</button>
+          <button role="tab" data-cat="shoes">Zapatos</button>
+          <button role="tab" data-cat="accessories">Accesorios</button>
+        </nav>
+        <div id="items" class="items" aria-live="polite"></div>
+      </aside>
+
+      <section class="doll-area">
+        <div class="doll-container" id="doll" aria-label="Muñeca - área de juego">
+          <!-- Layer order (z-index) -- low to high -->
+          <img id="layer-hair-back" class="layer" src="img/hair-back-empty.svg" alt="pelo atrás"/>
+          <img id="layer-body" class="layer" src="img/body.svg" alt="cuerpo"/>
+          <img id="layer-eyes" class="layer" src="img/eyes.svg" alt="ojos"/>
+          <img id="layer-underwear" class="layer" src="img/underwear-empty.svg" alt="ropa interior"/>
+          <img id="layer-clothes" class="layer" src="img/clothes-empty.svg" alt="ropa"/>
+          <img id="layer-hair-front" class="layer" src="img/hair-front-empty.svg" alt="flequillo"/>
+          <img id="layer-shoes" class="layer" src="img/shoes-empty.svg" alt="zapatos"/>
+          <img id="layer-accessories" class="layer" src="img/accessory-empty.svg" alt="accesorios"/>
+        </div>
+        <div class="hint">Arrastra una prenda o haz clic en una miniatura para vestir la muñeca.</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

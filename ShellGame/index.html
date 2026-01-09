@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Dónde está la bolita?</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>¿Dónde está la bolita?</h1>
+
+    <div class="controls">
+      <button id="btn-play">Jugar</button>
+      <button id="back-btn" class="back" onclick="location.href='../index.html'">Volver al menú</button>
+      <div id="message" aria-live="polite">Presiona <strong>Jugar</strong> para comenzar</div>
+    </div>
+
+    <section id="game-area" aria-label="Área del juego">
+      <div class="cup" data-id="0" role="button" tabindex="0" aria-label="Vaso izquierda">🎩</div>
+      <div class="cup" data-id="1" role="button" tabindex="0" aria-label="Vaso centro">🎩</div>
+      <div class="cup" data-id="2" role="button" tabindex="0" aria-label="Vaso derecha">🎩</div>
+
+      <div id="ball" aria-hidden="true">⭐</div>
+    </section>
+
+    <footer class="tip">
+      <small>Haz clic o toca un vaso para adivinar dónde quedó la bolita.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

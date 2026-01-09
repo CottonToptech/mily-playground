@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuentra al Intruso</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Encuentra al Intruso</h1>
+    <div id="info-bar">
+        <span>Nivel: <span id="level">1</span></span>
+        <span>Puntuación: <span id="score">0</span></span>
+    </div>
+    <div id="game-container"></div>
+    <div id="feedback" class="hidden">¡Bien hecho!</div>
+    <div class="controls">
+        <button id="back-btn" class="back" onclick="location.href='../index.html'">Volver al menú</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
